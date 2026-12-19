@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot System Project</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4fa;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(135deg,#073b78,#1769aa);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background: #052957;
+    padding: 13px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+section {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #073b78;
+    text-align: center;
+}
+
+.intro {
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* CHATBOX */
+
+.chat-container {
+    max-width: 450px;
+    margin: 25px auto;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.chat-header {
+    background: #073b78;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+.chat-header h3 {
+    margin: 0;
+}
+
+#chat-box {
+    height: 350px;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8faff;
+}
+
+.message {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #d4e7ff;
+    margin-left: auto;
+    text-align: right;
+}
+
+.bot {
+    background: #e5e5e5;
+    margin-right: auto;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    background: #073b78;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* DIAGRAM CONTAINERS */
+
+.diagram-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px #0001;
+}
+
+.diagram-card p {
+    text-align: center;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* FLOWCHART */
+
+.flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 5px;
+}
+
+.flow-box {
+    width: min(90%, 330px);
+    padding: 15px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 9px;
+    box-shadow: 0 3px 7px #0002;
+}
+
+.start { background: #1976d2; border-radius: 30px; }
+.input { background: #8e44ad; }
+.process { background: #e67e22; }
+.decision {
+    background: #f1c40f;
+    color: #333;
+    width: min(80%, 260px);
+    padding: 23px 12px;
+    transform: rotate(0deg);
+}
+.success { background: #27ae60; }
+.error { background: #e74c3c; }
+.display { background: #16a085; }
+.end { background: #34495e; border-radius: 30px; }
+
+.arrow {
+    color: #34495e;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.branch {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.branch-item {
+    flex: 1;
+    max-width: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.branch-item .flow-box {
+    width: 100%;
+    font-size: 14px;
+}
+
+.branch-label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* SYSTEM DIAGRAM */
+
+.system-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+}
+
+.system-box {
+    width: min(90%, 300px);
+    padding: 18px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px #0002;
+}
+
+.system-box span {
+    display: block;
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+.s1 { background: #3498db; }
+.s2 { background: #9b59b6; }
+.s3 { background: #e67e22; }
+.s4 { background: #16a085; }
+.s5 { background: #27ae60; }
+
+.system-arrow {
+    font-size: 25px;
+    color: #073b78;
+    font-weight: bold;
+}
+
+footer {
+    background: #052957;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+@media(max-width:500px) {
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    section {
+        padding: 12px;
+    }
+
+    .branch {
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CHATBOT SYSTEM</h1>
+    <p>Design and Implementation of a Simple Chatbot</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#chatbot">Chatbot</a>
+    <a href="#flowchart">Flowchart</a>
+    <a href="#diagram">System Diagram</a>
+</nav>
+
+<section id="about">
+    <h2>About the Project</h2>
+    <p class="intro">
+        A chatbot is a computer program designed to communicate
+        with users through text. It receives messages, processes
+        the information and provides appropriate responses.
+        This project demonstrates a simple rule-based chatbot
+        using HTML, CSS and JavaScript.
+    </p>
+</section>
+
+<section id="chatbot">
+    <h2>Chatbot Demonstration</h2>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h3>My Chatbot Assistant</h3>
+            <p>Online | Ready to chat</p>
+        </div>
+
+        <div id="chat-box">
+            <div class="message bot">
+                Hello! Welcome to my chatbot.
+                How can I help you today?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-input"
+            placeholder="Type your message...">
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="flowchart">
+    <h2>CHATBOT FLOWCHART</h2>
+
+    <div class="diagram-card">
+        <p>
+            The flowchart illustrates the step-by-step
+            process followed by the chatbot when interacting
+            with a user.
+        </p>
+
+        <div class="flowchart">
+
+            <div class="flow-box start">START</div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box input">
+                User Opens Chatbot
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box input">
+                User Enters Message
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box process">
+                Receive and Process Message
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box decision">
+                Is Message Recognized?
+            </div>
+
+            <div class="branch">
+
+                <div class="branch-item">
+                    <div class="branch-label" style="color:#27ae60">
+                        YES
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="flow-box success">
+                        Generate Appropriate Reply
+                    </div>
+                </div>
+
+                <div class="branch-item">
+                    <div class="branch-label" style="color:#e74c3c">
+                        NO
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="flow-box error">
+                        Generate Default Reply
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box display">
+                Display Response to User
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box decision">
+                Continue Chatting?
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box end">
+                END / EXIT
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="diagram">
+    <h2>CHATBOT SYSTEM ARCHITECTURE DIAGRAM</h2>
+
+    <div class="diagram-card">
+
+        <p>
+            The system architecture diagram shows how the
+            different parts of the chatbot communicate
+            to provide responses to the user.
+        </p>
+
+        <div class="system-diagram">
+
+            <div class="system-box s1">
+                USER
+                <span>Enters a question or message</span>
+            </div>
+
+            <div class="system-arrow">↓</div>
+
+            <div class="system-box s2">
+                CHATBOT INTERFACE
+                <span>Receives the user's message</span>
+            </div>
+
+            <div class="system-arrow">↓</div>
+
+            <div class="system-box s3">
+                MESSAGE PROCESSOR
+                <span>Analyzes the entered message</span>
+            </div>
+
+            <div class="system-arrow">↓</div>
+
+            <div class="system-box s4">
+                RESPONSE GENERATOR
+                <span>Finds the appropriate response</span>
+            </div>
+
+            <div class="system-arrow">↓</div>
+
+            <div class="system-box s5">
+                CHATBOT RESPONSE
+                <span>Displays the reply to the user</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Chatbot System Project</p>
+    <p>Designed using HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+
+function sendMessage() {
+
+    let input = document.getElementById("user-input");
+    let chatBox = document.getElementById("chat-box");
+
+    let message = input.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    let userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = message;
+
+    chatBox.appendChild(userMessage);
+
+    let question = message.toLowerCase();
+    let reply = "";
+
+    if (question.includes("hello") ||
+        question.includes("hi")) {
+        reply = "Hello! Nice to meet you.";
+    }
+
+    else if (question.includes("your name") ||
+             question.includes("who are you")) {
+        reply = "I am your chatbot assistant.";
+    }
+
+    else if (question.includes("how are you")) {
+        reply = "I am fine. Thank you for asking!";
+    }
+
+    else if (question.includes("help")) {
+        reply = "Sure! I am here to help you.";
+    }
+
+    else if (question.includes("school")) {
+        reply = "Education is important for a successful future.";
+    }
+
+    else if (question.includes("time")) {
+        reply = "You can check the current time on your device.";
+    }
+
+    else if (question.includes("thank")) {
+        reply = "You are welcome!";
+    }
+
+    else if (question.includes("bye")) {
+        reply = "Goodbye! Have a wonderful day.";
+    }
+
+    else {
+        reply = "Sorry, I don't understand. Please ask another question.";
+    }
+
+    let botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+    botMessage.textContent = reply;
+
+    setTimeout(function() {
+        chatBox.appendChild(botMessage);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+document.getElementById("user-input")
+.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
